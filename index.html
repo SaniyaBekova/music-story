@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>How the Mood of Hit Songs Changed (2000–2023)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- D3 -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <!-- Scrollama -->
+  <script src="https://unpkg.com/scrollama"></script>
+
+  <!-- Howler.js for audio -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+
+  <header class="header">
+    <h1>How the Mood of Hit Songs Changed (2000–2023)</h1>
+    <p>
+      This page uses Billboard Hot 100 data with Spotify audio features.
+      Scroll down to see how the <strong>danceability</strong> and
+      <strong>valence</strong> of popular songs changed over time.
+    </p>
+  </header>
+
+  <main class="container">
+    <section class="scrolly">
+      <!-- LEFT: text steps -->
+      <div class="scrolly__text">
+        <div class="step" data-era="intro">
+          <h2>Intro</h2>
+          <p>
+            We look at Billboard Hot 100 songs from 2000 to 2023 and calculate the average
+            <strong>danceability</strong> and <strong>valence</strong> for the highest-ranking
+            songs in each year.
+          </p>
+        </div>
+
+        <div class="step" data-era="early">
+          <h2>2000–2005: Mainstream pop</h2>
+          <p>
+            Early 2000s are dominated by radio-friendly pop and country-pop. Danceability
+            stays at a moderate level, while valence remains relatively high and bright.
+          </p>
+        </div>
+
+        <div class="step" data-era="edm">
+          <h2>2008–2012: Club &amp; EDM influence</h2>
+          <p>
+            Dance and EDM tracks enter the charts more strongly. We expect a rise in average
+            danceability and energetic, positive moods.
+          </p>
+        </div>
+
+        <div class="step" data-era="sadpop">
+          <h2>2015–2019: Sad pop &amp; trap</h2>
+          <p>
+            Lyrics become darker and more introspective. Valence often drops, even when
+            tracks stay highly danceable.
+          </p>
+        </div>
+
+        <div class="step" data-era="pandemic">
+          <h2>2020–2023: Pandemic years</h2>
+          <p>
+            During and after the COVID-19 pandemic, we see a mix of intimate, lower-valence
+            tracks and very danceable hits.
+          </p>
+        </div>
+
+        <div class="step" data-era="outro">
+          <h2>Conclusion</h2>
+          <p>
+            By tracking danceability and valence over time, we see how the “body feel”
+            and emotional color of popular music change with genres, trends,
+            and global events.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT: fixed graphic -->
+      <div class="scrolly__graphic">
+        <div id="vis-container">
+          <div class="metric-toggle">
+            <button class="metric-btn metric-btn--active" data-metric="danceability">
+              Danceability
+            </button>
+            <button class="metric-btn" data-metric="valence">
+              Valence (happiness)
+            </button>
+          </div>
+
+          <svg id="vis"></svg>
+
+          <div class="vis-caption">
+            <p id="vis-caption-text">
+              Average <strong>danceability</strong> of top-ranking Billboard Hot 100 songs by year (2000–2023).
+            </p>
+          </div>
+
+          <div class="audio-status">
+            <span id="audio-label">Music: intro (click Play)</span>
+            <button id="audio-toggle">Play / Pause</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Final project starter template – customize data, text, visuals, and audio for your narrative.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
